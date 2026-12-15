@@ -1,0 +1,9 @@
+.idea/
+**/__pycache__/
+plugins/*.wasm
+plugins/cache
+logs/
+.venv/
+data/
+world/
+pumpkin-X64-Linux
