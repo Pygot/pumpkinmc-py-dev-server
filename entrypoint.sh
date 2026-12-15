@@ -3,7 +3,7 @@
 set -e
 
 echo "<><><><><><><><><><><><><><><>"
-echo "     PumpkinMC : Podman       "
+echo "     PumpkinMC : Python       "
 echo "          - Pygot             "
 echo "<><><><><><><><><><><><><><><>"
 

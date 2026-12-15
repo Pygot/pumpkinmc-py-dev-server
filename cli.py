@@ -3,7 +3,7 @@ import struct
 
 HOST = "127.0.0.1"
 PORT = 9876
-PASSWORD = "podmantest"
+PASSWORD = "password123"
 
 
 def create_packet(req_id, packet_type, payload):

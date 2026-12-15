@@ -19,11 +19,11 @@ def _build_entrypoint_wrapper(app_module: str, wrapper_dir: str) -> str:
 
 
 def build(app_module):
-    import pumpkin_api
+    import importlib.util
 
-    pkg_dir = os.path.dirname(pumpkin_api.__file__)
+    pkg_dir = os.path.dirname(importlib.util.find_spec("pumpkin_api").origin)  # type: ignore
 
-    wit_dir = os.path.join(pkg_dir, "..", "..", "wit", "v0.1")
+    wit_dir = os.path.join(pkg_dir, "..", "..", "wit", "v0.2")  # Be careful of the version number
     if not os.path.exists(wit_dir):
         wit_dir = os.path.join(pkg_dir, "wit")
 
@@ -43,10 +43,10 @@ def build(app_module):
             worlds=[],
             features=[],
             all_features=False,
-            world_module="wit_world",
+            bindings_module="wit",
             python_path=[
                 os.path.abspath("plugins"),  # original: .
-                os.path.abspath(pkg_parent_dir),
+                os.path.abspath(pkg_parent_dir),  # type: ignore
                 os.path.abspath(wrapper_dir),
             ],
             module_worlds=[],

@@ -1,9 +1,7 @@
 [project]
-name = "minecraft"
+name = "pumpkinmc-py-dev-server"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "fonttools>=4.66.1",
-    "freetype-py>=2.5.1",
-    "pumpkin-api-py>=0.1.0",
+    "pumpkin-api-py>=0.2.0",
 ]

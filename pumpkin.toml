@@ -13,6 +13,12 @@ default_level_name = "world"
 allow_chat_reports = false
 white_list = false
 enforce_whitelist = false
+accepts_transfers = true
+allow_flight = false
+spawn_protection = 0
+status_contact_details = ""
+initial_enabled_packs = ["vanilla"]
+initial_disabled_packs = []
 
 [logging]
 enabled = true
@@ -27,7 +33,7 @@ file = "latest.log"
 
 [resource_pack.java]
 enabled = false
-url = "http://localhost:8080/linktest-resourcepack.zip"
+url = ""
 sha1 = ""
 prompt_message = ""
 force = false
@@ -40,32 +46,30 @@ packs = []
 [world]
 lighting = "default"
 autosave_ticks = 6000
+chunk_io_threads = 0
 
 [world.chunk]
-type = "anvil"
-write_in_place = false
+type = "pump"
 
-[world.chunk.compression]
-algorithm = "LZ4"
-level = 6
+[world.entity_islands]
+unaudited_reach = 16.0
+knockback_reach = 4.0
 
 [networking.query]
 enabled = false
 address = "0.0.0.0:25565"
 
-[networking.rcon]
-enabled = true
+[networking.management]  # They removed RCON from PumpkinMC are they actually serious?!
+enabled = false
 address = "0.0.0.0:9876"
-password = "podmantest"
-max_connections = 1
-
-[networking.rcon.logging]
-logged_successfully = true
-wrong_password = true
-commands = true
-quit = true
+secret = "password123"
+allowed_origins = []
+status_heartbeat_interval = 0
 
 [networking.proxy]
+enabled = false
+
+[networking.proxy.haproxy]
 enabled = false
 
 [networking.proxy.velocity]
@@ -74,6 +78,11 @@ secret = ""
 
 [networking.proxy.bungeecord]
 enabled = false
+secret = ""
+
+[networking.proxy.vine]
+enabled = false
+public_key = ""
 secret = ""
 
 [networking.lan_broadcast]
@@ -86,9 +95,9 @@ encryption = true
 online_mode = true
 max_players = 100
 view_distance = 16
-simulation_distance = 10
+simulation_distance = 16
 keep_alive_time = 15
-motd = "Podman : Test"
+motd = "Dev : Python"
 
 [networking.java.compression]
 enabled = true
@@ -100,8 +109,8 @@ enabled = true
 fallbacks = []
 profile_by_name_fallbacks = []
 profile_by_uuid_fallbacks = []
-connect_timeout = 3000
-read_timeout = 3000
+connect_timeout = 5000
+read_timeout = 5000
 prevent_proxy_connections = false
 
 [networking.java.authentication.player_profile]
@@ -124,13 +133,18 @@ max_packet_rate = 500.0
 burst_capacity = 500.0
 kick_message = "Kicked for spamming packets"
 
+[networking.java.book_size]
+enabled = true
+page_max = 2560
+total_multiplier = 0.98
+
 [networking.bedrock]
 enabled = false
 online_mode = true
 max_players = 1000
 view_distance = 16
-simulation_distance = 10
-motd = "A blazingly fast Pumpkin server!"
+simulation_distance = 16
+motd = "Dev : Python"
 username_prefix = ""
 replace_username_spaces = true
 chunk_caching = true
@@ -146,8 +160,9 @@ connect_timeout = 5000
 read_timeout = 5000
 
 [networking.bedrock.nethernet]
-enabled = true
+enabled = false
 address = "0.0.0.0:19132"
+external_ip = ""
 identity_key = "nethernet-key.der"
 stun_servers = []
 
@@ -190,7 +205,7 @@ support = ""
 status = ""
 feedback = ""
 community = ""
-website = "https://github.com/Pygot"
+website = "https://github.com/Pygot/pumpkinmc-py-dev-server"
 forums = ""
 news = ""
 announcements = ""
@@ -202,7 +217,7 @@ save_player_data = true
 save_player_cron_interval = 300
 
 [fun]
-april_fools = false
+april_fools = true
 
 [recipe]
 send_recipes = true
@@ -221,4 +236,17 @@ verify_signatures = true
 [plugins.overrides]
 
 [advancement]
-save_advancements = true
+enabled = true
+save_advancements = false
+
+[update_checker]
+enabled = false  # custom dev server, update should be manual
+notify_ops_on_join = true
+connect_timeout = 5000
+read_timeout = 5000
+
+[telemetry]
+enabled = false
+endpoint = "https://telemetry.pumpkinmc.org/v1/heartbeat"
+interval_secs = 300
+public = false

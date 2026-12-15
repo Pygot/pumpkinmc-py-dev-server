@@ -9,7 +9,7 @@ COPY .config .
 COPY pumpkin.toml .
 COPY pumpkin-X64-Linux .
 COPY scripts/ ./scripts
-COPY plugins/ ./plugins
+COPY plugins/*.wasm ./plugins
 
 RUN pip install pumpkin-api-py
 RUN chmod +x entrypoint.sh
